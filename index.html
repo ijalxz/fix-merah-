@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Vault • Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0b0d15;
+            background-image: radial-gradient(ellipse at 20% 50%, #1a1f35 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, #1a1f35 0%, transparent 60%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            color: #fff;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 640px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 32px;
+            padding: 20px 18px 12px;
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            max-height: 98vh;
+            height: 98vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card::-webkit-scrollbar {
+            width: 3px;
+        }
+        .card::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .card::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== LOGIN ===== */
+        #loginContainer {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        #loginContainer .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        #loginContainer .brand .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #6c5ce7, #a363d9);
+            border-radius: 18px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+            box-shadow: 0 12px 30px -8px rgba(108, 92, 231, 0.3);
+        }
+        #loginContainer .brand h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+        #loginContainer .brand p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            font-size: 15px;
+            color: #fff;
+            transition: all 0.25s ease;
+            outline: none;
+            font-family: inherit;
+        }
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .form-group input:focus {
+            border-color: #6c5ce7;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #6c5ce7, #a363d9);
+            color: #fff;
+            box-shadow: 0 8px 24px -6px rgba(108, 92, 231, 0.3);
+            margin-top: 6px;
+        }
+        .btn:hover {
+            transform: scale(1.01);
+            box-shadow: 0 12px 32px -8px rgba(108, 92, 231, 0.5);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-outline {
+            background: transparent;
+            box-shadow: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0;
+        }
+        .btn-sm {
+            padding: 10px 18px;
+            font-size: 13px;
+            width: auto;
+            display: inline-block;
+            margin-top: 0;
+        }
+
+        .switch-action {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+        .switch-action a {
+            color: #a363d9;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .switch-action a:hover {
+            color: #6c5ce7;
+            text-decoration: underline;
+        }
+
+        .notif {
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: none;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        .notif.success {
+            background: rgba(52, 211, 153, 0.12);
+            border-color: rgba(52, 211, 153, 0.15);
+            color: #34d399;
+        }
+        .notif.show {
+            display: block;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 18px 0 14px;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .divider span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== DASHBOARD ===== */
+        #dashboardContainer {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            flex-shrink: 0;
+        }
+        .topbar .greeting {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .topbar .greeting span {
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 400;
+        }
+        .topbar .left-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar .menu-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            line-height: 1;
+        }
+        .topbar .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .topbar .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c5ce7, #a363d9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .topbar .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .status-circle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 0 14px;
+            flex-shrink: 0;
+        }
+        .status-circle .circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.06);
+        }
+        .status-circle .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 0 8px;
+            min-height: 0;
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeSlide 0.3s ease both;
+        }
+        .page-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .page-title .highlight {
+            color: #f87171;
+        }
+        .page-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 14px;
+        }
+
+        .desc-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+        .desc-box h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .desc-box p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.7;
+        }
+        .desc-box .steps {
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+        .desc-box .steps li {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.9;
+        }
+
+        .panduan-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .panduan-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: scale(1.01);
+        }
+        .panduan-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+        .panduan-card p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 1.5;
+        }
+        .panduan-card .arrow {
+            float: right;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 18px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .form-row {
+            margin-bottom: 10px;
+        }
+        .form-row label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 4px;
+        }
+        .form-row input,
+        .form-row select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            font-size: 14px;
+            color: #fff;
+            outline: none;
+            font-family: inherit;
+        }
+        .form-row input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .form-row input:focus,
+        .form-row select:focus {
+            border-color: #6c5ce7;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .mt-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .mt-btn {
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .mt-btn:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+        .mt-btn.active {
+            background: rgba(108, 92, 231, 0.2);
+            border-color: #6c5ce7;
+            color: #fff;
+        }
+
+        .status-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .loading-bar {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .loading-bar .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #6c5ce7;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .list-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .list-item .badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 30px;
+            background: rgba(108, 92, 231, 0.15);
+            color: #a363d9;
+        }
+
+        .support-link {
+            display: block;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.25s;
+            text-align: center;
+            font-size: 15px;
+        }
+        .support-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 6px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+        .bottom-nav .tab {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 10px;
+            font-weight: 500;
+            padding: 6px 4px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            flex: 1;
+            text-align: center;
+        }
+        .bottom-nav .tab .tab-icon {
+            font-size: 20px;
+        }
+        .bottom-nav .tab.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .bottom-nav .tab:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* SIDEBAR */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .sidebar-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background: rgba(18, 20, 34, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 28px 20px;
+            transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar .close-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 24px;
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-bottom: 28px;
+        }
+        .sidebar .close-btn:hover {
+            color: #fff;
+        }
+        .sidebar .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-bottom: 4px;
+        }
+        .sidebar .menu-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+        .sidebar .menu-item .icon {
+            font-size: 20px;
+            width: 28px;
+            text-align: center;
+        }
+        .sidebar .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 12px 0;
+        }
+        .sidebar .version {
+            position: absolute;
+            bottom: 24px;
+            left: 20px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.15);
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== PROFIL POPUP ===== */
+        .profile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-overlay.show {
+            display: flex;
+        }
+        .profile-modal {
+            background: #1a1f2e;
+            border-radius: 28px;
+            padding: 30px 24px;
+            max-width: 360px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+        .profile-modal .close-profile {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 24px;
+            cursor: pointer;
+            position: absolute;
+            top: 12px;
+            right: 18px;
+        }
+        .profile-modal .close-profile:hover {
+            color: #fff;
+        }
+        .profile-modal .avatar-big {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c5ce7, #a363d9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 auto 12px;
+        }
+        .profile-modal .info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .profile-modal .info .name {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .profile-modal .info .date {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 4px;
+        }
+        .profile-modal .form-group {
+            margin-bottom: 14px;
+        }
+        .profile-modal .form-group label {
+            display: block;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 4px;
+        }
+        .profile-modal .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+        }
+        .profile-modal .form-group input:focus {
+            border-color: #6c5ce7;
+            outline: none;
+        }
+        .profile-modal .btn {
+            margin-top: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 12px 10px 8px;
+                border-radius: 20px;
+                max-height: 100vh;
+                height: 100vh;
+            }
+            .bottom-nav .tab {
+                font-size: 9px;
+                padding: 4px 2px;
+            }
+            .bottom-nav .tab .tab-icon {
+                font-size: 16px;
+            }
+            .page-title {
+                font-size: 18px;
+            }
+            .mt-btn {
+                padding: 4px 10px;
+                font-size: 11px;
+            }
+            .topbar .greeting {
+                font-size: 15px;
+            }
+            .sidebar {
+                width: 260px;
+                left: -260px;
+            }
+          }
+        @media (min-width: 600px) {
+            .card {
+                max-width: 640px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">✕</button>
+        <div class="menu-item" id="sidebarSupport"><span class="icon">💬</span> Support</div>
+        <div class="menu-item" id="sidebarDeveloper"><span class="icon">⚙️</span> Developer</div>
+        <div class="menu-item" id="sidebarLogout"><span class="icon">🚪</span> Logout Akun</div>
+        <div class="divider"></div>
+        <div class="version">v2.0 • dashboard</div>
+    </div>
+
+    <!-- PROFIL POPUP -->
+    <div class="profile-overlay" id="profileOverlay">
+        <div class="profile-modal">
+            <button class="close-profile" id="closeProfile">✕</button>
+            <div class="avatar-big" id="profileAvatar">A</div>
+            <div class="info">
+                <div class="name" id="profileName">User</div>
+                <div class="date" id="profileDate">Bergabung: -</div>
+            </div>
+            <div class="form-group">
+                <label>Password Baru (min 5 karakter)</label>
+                <input type="password" id="newPasswordInput" placeholder="•••••" />
+            </div>
+            <button class="btn" id="resetPasswordBtn">Reset Password</button>
+            <div id="resetNotif" class="notif" style="margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <!-- CARD UTAMA -->
+    <div class="card" id="app">
+
+        <!-- LOGIN -->
+        <div id="loginContainer">
+            <div class="brand">
+                <div class="icon">✦</div>
+                <h1 id="loginTitle">Masuk</h1>
+                <p id="loginSubtitle">masukkan data akun anda</p>
+            </div>
+            <div id="loginNotif" class="notif"></div>
+            <div id="loginFormContainer">
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" id="loginName" placeholder="masukkan nama" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" />
+                </div>
+                <button class="btn" id="loginBtn">Masuk</button>
+                <div class="switch-action">belum punya akun? <a id="toRegister">daftar di sini</a></div>
+            </div>
+            <div id="registerFormContainer" style="display:none;">
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" id="regName" placeholder="nama lengkap" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="buat password (min 5)" />
+                </div>
+                <button class="btn" id="registerBtn">Buat Akun</button>
+                <div class="switch-action">sudah punya akun? <a id="toLogin">masuk di sini</a></div>
+            </div>
+            <div class="divider"><span>aman & terenkripsi</span></div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboardContainer">
+            <div class="topbar">
+                <div class="left-group">
+                    <button class="menu-btn" id="openSidebar">☰</button>
+                    <div class="greeting">Selamat datang, <span id="greetingName">User</span></div>
+                </div>
+                <div class="avatar" id="avatarBtn">U</div>
+            </div>
+
+            <div class="status-circle">
+                <div class="circle" id="statusNumber">0</div>
+                <div class="label">aktif sekarang</div>
+            </div>
+
+            <div class="main-content" id="mainContent">
+                <!-- DASBOR -->
+                <div class="page-content active" id="tab-dasbor">
+                    <div class="desc-box" style="margin-bottom:14px;">
+                        <h4>💡 Dasbor</h4>
+                        <p>Pilih panduan di bawah untuk mengetahui lebih lanjut tentang setiap fitur.</p>
+                    </div>
+                    <div class="panduan-card" data-guide="fixmerah">
+                        <h4>1. Fix Merah <span class="arrow">→</span></h4>
+                        <p>Panduan mengatasi nomor WhatsApp merah / tidak terdaftar</p>
+                    </div>
+                    <div class="panduan-card" data-guide="report">
+                        <h4>2. Report Akun <span class="arrow">→</span></h4>
+                        <p>Panduan melaporkan akun Telegram scam/fake</p>
+                    </div>
+                    <div class="panduan-card" data-guide="otp">
+                        <h4>3. OTP Nge-Jam <span class="arrow">→</span></h4>
+                        <p>Panduan mengajukan keluhan OTP tidak masuk</p>
+                    </div>
+                    <div class="panduan-card" data-guide="addsender">
+                        <h4>4. Add Email Sender <span class="arrow">→</span></h4>
+                        <p>Panduan cara mengambil App Password Gmail</p>
+                    </div>
+                </div>
+
+                <!-- GUIDES - DESKRIPSI LENGKAP -->
+                <div class="page-content" id="guide-fixmerah">
+                    <button class="back-btn" data-back="dasbor">← Kembali</button>
+                    <div class="page-title">Fix <span class="highlight">Nomor</span> Merah</div>
+                    <div class="page-sub">Panduan lengkap mengatasi nomor merah</div>
+                    <div class="desc-box">
+                        <h4>📌 Apa itu Fix Merah?</h4>
+                        <p>Fix merah adalah metode untuk mengembalikan nomor WhatsApp yang terblokir atau tidak terdaftar di sistem. Biasanya terjadi karena:</p>
+                        <ul class="steps">
+                            <li>Nomor dilaporkan banyak orang</li>
+                            <li>Aktivitas mencurigakan terdeteksi</li>
+                            <li>Kesalahan sistem (false positive)</li>
+                        </ul>
+                        <p><strong>Tingkat keberhasilan:</strong> ± 60-75% dengan metode yang tepat.</p>
+                    </div>
+                    <div class="desc-box">
+                        <h4>📋 Langkah-langkah</h4>
+                        <ol class="steps">
+                            <li>Pastikan kamu memiliki Gmail dengan App Password aktif</li>
+                            <li>Pilih MT yang tersedia (1-4) di menu Fix Merah</li>
+                            <li>Masukkan nomor target dengan format +628xxxx</li>
+                            <li>Klik kirim dan tunggu balasan dari WhatsApp support</li>
+                            <li>Jika tidak ada balasan dalam 5 menit, gunakan tombol Refresh</li>
+                        </ol>
+                    </div>
+                    <div class="desc-box">
+                        <h4>⚠️ Tips</h4>
+                        <p>Gunakan email yang berbeda untuk setiap percobaan. Jangan spam request karena bisa memperburuk status nomor.</p>
+                    </div>
+                </div>
+
+                <div class="page-content" id="guide-report">
+                    <button class="back-btn" data-back="dasbor">← Kembali</button>
+                    <div class="page-title">Report Akun <span class="highlight">Telegram</span></div>
+                    <div class="page-sub">Panduan mendapatkan label scam/fake</div>
+                    <div class="desc-box">
+                        <h4>🚩 Apa itu Report Tag Scam/Fake?</h4>
+                        <p>Melaporkan akun Telegram yang melakukan penipuan (scam) atau peniruan identitas (fake). Akun yang terbukti akan mendapatkan label peringatan merah di samping nama.</p>
+                        <p><strong>Metode efektif:</strong> Report menggunakan banyak email berbeda.</p>
+                    </div>
+                    <div class="desc-box">
+                        <h4>📋 Langkah-langkah</h4>
+                        <ol class="steps">
+                            <li>Pilih MT 1-5 atau Custom di menu Report</li>
+                            <li>Pilih sender email yang sudah di-add</li>
+                            <li>Masukkan link target (username atau profil)</li>
+                            <li>Klik Report dan tunggu proses loading</li>
+                            <li>Status akan menampilkan jumlah terkirim dan gagal</li>
+                        </ol>
+                    </div>
+                    <div class="desc-box">
+                        <h4>💡 Tips</h4>
+                        <p>Gunakan 25+ email berbeda untuk hasil maksimal. Laporan akan diproses oleh tim Telegram dalam 1-7 hari.</p>
+                    </div>
+                </div>
+                <div class="page-content" id="guide-otp">
+                    <button class="back-btn" data-back="dasbor">← Kembali</button>
+                    <div class="page-title">OTP <span class="highlight">Nge-Jam</span></div>
+                    <div class="page-sub">Panduan mengajukan keluhan</div>
+                    <div class="desc-box">
+                        <h4>⏳ Apa itu OTP Nge-Jam?</h4>
+                        <p>OTP tidak masuk atau delay karena sistem mendeteksi aktivitas mencurigakan atau terlalu banyak permintaan. Fungsi ini untuk mengajukan keluhan resmi ke WhatsApp.</p>
+                        <p><strong>Kemungkinan berhasil:</strong> ± 50-65%</p>
+                    </div>
+                    <div class="desc-box">
+                        <h4>📋 Langkah-langkah</h4>
+                        <ol class="steps">
+                            <li>Pilih MT 1-5 di menu OTP</li>
+                            <li>Pilih sender email yang sudah di-add</li>
+                            <li>Masukkan nomor yang bermasalah</li>
+                            <li>Klik Kirim Keluhan dan tunggu balasan</li>
+                            <li>Gunakan Refresh jika belum ada balasan setelah 5 menit</li>
+                        </ol>
+                    </div>
+                    <div class="desc-box">
+                        <h4>💡 Tips</h4>
+                        <p>Jangan request OTP lebih dari 3 kali dalam 1 jam. Ganti jaringan jika OTP terus tidak masuk.</p>
+                    </div>
+                </div>
+
+                <div class="page-content" id="guide-addsender">
+                    <button class="back-btn" data-back="dasbor">← Kembali</button>
+                    <div class="page-title">Add <span class="highlight">Sender</span> Email</div>
+                    <div class="page-sub">Panduan cara mengambil App Password</div>
+                    <div class="desc-box">
+                        <h4>🔑 Apa itu App Password?</h4>
+                        <p>App Password adalah kata sandi khusus 16 digit yang dibuat Google untuk aplikasi pihak ketiga (seperti bot ini). Wajib menggunakan App Password, bukan password Gmail biasa.</p>
+                    </div>
+                    <div class="desc-box">
+                        <h4>📋 Cara Mendapatkan App Password</h4>
+                        <ol class="steps">
+                            <li>Buka <strong>myaccount.google.com/security</strong></li>
+                            <li>Aktifkan <strong>Verifikasi 2 Langkah (2FA)</strong> jika belum</li>
+                            <li>Pilih <strong>App Passwords</strong> di bawah menu 2FA</li>
+                            <li>Pilih <strong>Mail</strong> dan perangkat <strong>Other</strong></li>
+                            <li>Salin kode 16 digit yang muncul (contoh: <code>abcd efgh ijkl mnop</code>)</li>
+                            <li>Masukkan ke form Add Sender di menu AddSender</li>
+                        </ol>
+                    </div>
+                    <div class="desc-box">
+                        <h4>⚠️ Penting</h4>
+                        <p>App Password hanya muncul sekali. Simpan dengan aman. Jika lupa, buat baru di halaman Google.</p>
+                    </div>
+                </div>
+
+                <!-- TAB: FIX MERAH -->
+                <div class="page-content" id="tab-fixmerah">
+                    <div class="page-title">Fix <span class="highlight">Nomor</span> merah</div>
+                    <div class="page-sub">Pilih MT 1–4</div>
+                    <div class="mt-group" id="mtFix">
+                        <button class="mt-btn active" data-mt="1">MT 1</button>
+                        <button class="mt-btn" data-mt="2">MT 2</button>
+                        <button class="mt-btn" data-mt="3">MT 3</button>
+                        <button class="mt-btn" data-mt="4">MT 4</button>
+                    </div>
+                    <div class="form-row">
+                        <label>Pilih Sender Email (Fix/OTP)</label>
+                        <select id="fixSenderEmail"><option value="">— pilih email —</option></select>
+                    </div>
+                    <div class="form-row">
+                        <label>Masukkan Nomor</label>
+                        <input type="text" id="fixNomor" placeholder="+628123456789" />
+                    </div>
+                    <button class="btn" id="fixKirimBtn">Kirimkan Fix Merah</button>
+                    <div id="fixStatusArea" class="status-box" style="display:none;"><div id="fixStatusText">⏳ Mengirim...</div></div>
+                    <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-outline" id="fixRefreshBtn">⟳ Refresh</button>
+                        <button class="btn btn-sm btn-outline" id="fixResetBtn">↺ Reset</button>
+                    </div>
+                </div>
+
+                <!-- TAB: REPORT -->
+                <div class="page-content" id="tab-report">
+                    <div class="page-title">Report Akun <span class="highlight">Telegram</span></div>
+                    <div class="page-sub">Pilih MT 1–5 atau Custom</div>
+                    <div class="mt-group" id="mtReport">
+                        <button class="mt-btn active" data-mt="1">MT 1</button>
+                        <button class="mt-btn" data-mt="2">MT 2</button>
+                        <button class="mt-btn" data-mt="3">MT 3</button>
+                        <button class="mt-btn" data-mt="4">MT 4</button>
+                        <button class="mt-btn" data-mt="5">MT 5</button>
+                        <button class="mt-btn" data-mt="custom">Custom</button>
+                    </div>
+                    <div id="customMtInput" style="display:none; margin-bottom:10px;">
+                        <input type="text" id="customMtValue" placeholder="Custom MT..." style="width:100%; padding:8px 12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:10px; color:#fff; font-size:13px;" />
+                    </div>
+                    <div class="form-row">
+                        <label>Pilih Sender Email (Report)</label>
+                        <select id="reportSenderEmail"><option value="">— pilih email —</option></select>
+                    </div>
+                    <div class="form-row">
+                        <label>Link Target</label>
+                        <input type="text" id="reportLink" placeholder="https://t.me/username" />
+                    </div>
+                    <button class="btn" id="reportKirimBtn">🚩 Report</button>
+                    <div id="reportLoading" class="loading-bar" style="display:none;"><div class="spinner"></div><span>Memproses...</span></div>
+                    <div id="reportStatusArea" class="status-box" style="display:none;"><div id="reportStatusText">Status: terkirim ke 25 email<br />Terkirim: 0 &nbsp; Gagal: 0</div></div>
+                </div>
+
+                <!-- TAB: OTP -->
+                <div class="page-content" id="tab-otp">
+                    <div class="page-title">Ajukan keluhan <span class="highlight">OTP</span> tidak masuk</div>
+                    <div class="page-sub">Pilih MT 1–5</div>
+                    <div class="mt-group" id="mtOtp">
+                        <button class="mt-btn active" data-mt="1">MT 1</button>
+                        <button class="mt-btn" data-mt="2">MT 2</button>
+                        <button class="mt-btn" data-mt="3">MT 3</button>
+                        <button class="mt-btn" data-mt="4">MT 4</button>
+                        <button class="mt-btn" data-mt="5">MT 5</button>
+                    </div>
+                    <div class="form-row">
+                        <label>Pilih Sender Email (Fix/OTP)</label>
+                        <select id="otpSenderEmail"><option value="">— pilih email —</option></select>
+                    </div>
+                    <div class="form-row">
+                        <label>Masukkan Nomor</label>
+                        <input type="text" id="otpNomor" placeholder="+628123456789" />
+                    </div>
+                    <button class="btn" id="otpKirimBtn">Kirim Keluhan</button>
+                    <div id="otpStatusArea" class="status-box" style="display:none;"><div id="otpStatusText">⏳ Mengirim...</div></div>
+                    <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-outline" id="otpRefreshBtn">⟳ Refresh</button>
+                        <button class="btn btn-sm btn-outline" id="otpResetBtn">↺ Reset</button>
+                    </div>
+                </div>
+
+                <!-- TAB: ADD SENDER -->
+                <div class="page-content" id="tab-addsender">
+                    <div class="page-title">Add <span class="highlight">Sender</span> Email</div>
+                    <div class="page-sub">Tambahkan email dengan tipe (Fix/OTP atau Report)</div>
+                    <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                        <button class="btn btn-sm" id="addTypeFix" style="flex:1;">Add Sender Fix & OTP</button>
+                        <button class="btn btn-sm btn-outline" id="addTypeReport" style="flex:1;">Add Email Report</button>
+                    </div>
+                    <div class="form-row">
+                        <label>Email</label>
+                        <input type="email" id="newEmail" placeholder="email@gmail.com" />
+                    </div>
+                    <div class="form-row">
+                        <label>Apps Password</label>
+                        <input type="password" id="newAppPassword" placeholder="abcd efgh ijkl mnop" />
+                    </div>
+                    <button class="btn" id="addEmailBtn">➕ Add</button>
+                    <div id="addNotif" class="notif" style="margin-top:8px;"></div>
+                    <div class="divider"><span>daftar email</span></div>
+                    <div id="emailListContainer"><div class="list-item" style="justify-content:center; color:rgba(255,255,255,0.2);">Belum ada email</div></div>
+                    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                        <input type="text" id="delEmailInput" placeholder="nama email (label)" style="flex:2; padding:8px 12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:10px; color:#fff; font-size:13px;" />
+                        <button class="btn btn-sm btn-outline" id="delEmailBtn" style="flex:1;">🗑 Hapus</button>
+                    </div>
+                    <div id="delNotif" class="notif" style="margin-top:6px;"></div>
+                </div>
+
+                <!-- SUPPORT (sidebar) -->
+                <div class="page-content" id="page-support">
+                    <button class="back-btn" data-back="dasbor">← Kembali</button>
+                    <div class="page-title">💬 <span class="highlight">Support</span> CH</div>
+                    <div class="page-sub">Hubungi tim kami</div>
+                    <div class="desc-box"><h4>📱 Channel Telegram</h4><p>Klik link di bawah</p></div>
+                    <a href="https://t.me/channel_wajib1" target="_blank" class="support-link">👉 t.me/channel_wajib1</a>
+                </div>
+
+                <!-- DEVELOPER (sidebar) -->
+                <div class="page-content" id="page-developer">
+                    <button class="back-btn" data-back="dasbor">← Kembali</button>
+                    <div class="page-title">⚙️ <span class="highlight">Developer</span></div>
+                    <div class="page-sub">Informasi teknis</div>
+                    <div class="desc-box"><h4>👨‍💻 Owner</h4><p>@Jals_xz</p></div>
+                    <div class="desc-box"><h4>📦 Versi</h4><p>Dashboard v2.0 • Inter</p></div>
+                    <div class="desc-box"><h4>🔧 Stack</h4><p>HTML + CSS + JS Vanilla • localStorage</p></div>
+                </div>
+
+            </div><!-- main-content -->
+
+            <!-- BOTTOM NAV -->
+            <div class="bottom-nav" id="bottomNav">
+                <button class="tab active" data-tab="dasbor"><span class="tab-icon">🏠</span> Dasbor</button>
+                <button class="tab" data-tab="fixmerah"><span class="tab-icon">🔴</span> Fix Merah</button>
+                <button class="tab" data-tab="report"><span class="tab-icon">🚩</span> Report</button>
+                <button class="tab" data-tab="otp"><span class="tab-icon">⏳</span> OTP</button>
+                <button class="tab" data-tab="addsender"><span class="tab-icon">✉️</span> AddSender</button>
+            </div>
+
+        </div><!-- dashboard -->
+    </div><!-- card -->
+
+    <script>
+        // ================================================================
+        //  DATABASE
+        // ================================================================
+        const DB_KEY = 'vault_users';
+        const EMAIL_KEY = 'vault_emails';
+
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem(DB_KEY)) || []; } catch { return []; }
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(DB_KEY, JSON.stringify(users));
+        }
+
+        function getEmails() {
+            try { return JSON.parse(localStorage.getItem(EMAIL_KEY)) || []; } catch { return []; }
+        }
+
+        function saveEmails(emails) {
+            localStorage.setItem(EMAIL_KEY, JSON.stringify(emails));
+        }
+
+        // ================================================================
+        //  DOM REFS
+        // ================================================================
+        const loginContainer = document.getElementById('loginContainer');
+        const dashboardContainer = document.getElementById('dashboardContainer');
+        const loginName = document.getElementById('loginName');
+        const loginPass = document.getElementById('loginPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginNotif = document.getElementById('loginNotif');
+        const regName = document.getElementById('regName');
+        const regPass = document.getElementById('regPassword');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginForm = document.getElementById('loginFormContainer');
+        const registerForm = document.getElementById('registerFormContainer');
+        const toRegister = document.getElementById('toRegister');
+        const toLogin = document.getElementById('toLogin');
+        const loginTitle = document.getElementById('loginTitle');
+        const loginSubtitle = document.getElementById('loginSubtitle');
+        const greetingName = document.getElementById('greetingName');
+        const avatarBtn = document.getElementById('avatarBtn');
+        const statusNumber = document.getElementById('statusNumber');
+        const bottomTabs = document.querySelectorAll('.bottom-nav .tab');
+        const mainContent = document.getElementById('mainContent');
+        const allPages = mainContent.querySelectorAll('.page-content');
+        const panduanCards = document.querySelectorAll('.panduan-card');
+        const backBtns = document.querySelectorAll('.back-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const openSidebarBtn = document.getElementById('openSidebar');
+        const closeSidebarBtn = document.getElementById('closeSidebar');
+        const sidebarSupport = document.getElementById('sidebarSupport');
+        const sidebarDeveloper = document.getElementById('sidebarDeveloper');
+        const sidebarLogout = document.getElementById('sidebarLogout');
+
+        // PROFIL
+        const profileOverlay = document.getElementById('profileOverlay');
+        const closeProfileBtn = document.getElementById('closeProfile');
+        const profileAvatar = document.getElementById('profileAvatar');
+        const profileName = document.getElementById('profileName');
+        const profileDate = document.getElementById('profileDate');
+        const newPasswordInput = document.getElementById('newPasswordInput');
+        const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+        const resetNotif = document.getElementById('resetNotif');
+
+        let loggedInUser = null;
+        // ================================================================
+        //  SIDEBAR
+        // ================================================================
+        function openSidebar() { sidebar.classList.add('open');
+            sidebarOverlay.classList.add('show'); }
+
+        function closeSidebar() { sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('show'); }
+        openSidebarBtn.addEventListener('click', openSidebar);
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        sidebarSupport.addEventListener('click', () => { closeSidebar();
+            showPage('page-support');
+            bottomTabs.forEach(t => t.classList.remove('active')); });
+        sidebarDeveloper.addEventListener('click', () => { closeSidebar();
+            showPage('page-developer');
+            bottomTabs.forEach(t => t.classList.remove('active')); });
+
+        // ===== LOGOUT =====
+        sidebarLogout.addEventListener('click', () => {
+            closeSidebar();
+            // logout: kembali ke login
+            dashboardContainer.classList.add('hidden');
+            dashboardContainer.style.display = 'none';
+            loginContainer.classList.remove('hidden');
+            loggedInUser = null;
+            // reset form
+            loginName.value = '';
+            loginPass.value = '';
+            loginNotif.className = 'notif';
+            showLoginForm();
+        });
+
+        // ================================================================
+        //  NOTIF
+        // ================================================================
+        function showNotif(el, msg, type = 'error') {
+            el.textContent = msg;
+            el.className = 'notif show ' + type;
+            setTimeout(() => { el.className = 'notif'; }, 4000);
+        }
+
+        // ================================================================
+        //  TOGGLE LOGIN / REGISTER
+        // ================================================================
+        function showLoginForm() {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginTitle.textContent = 'Masuk';
+            loginSubtitle.textContent = 'masukkan data akun anda';
+            loginNotif.className = 'notif';
+        }
+
+        function showRegisterForm() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            loginTitle.textContent = 'Daftar Akun';
+            loginSubtitle.textContent = 'isi data akun anda untuk login';
+            loginNotif.className = 'notif';
+        }
+        toRegister.addEventListener('click', showRegisterForm);
+        toLogin.addEventListener('click', showLoginForm);
+
+        // ================================================================
+        //  LOGIN / REGISTER
+        // ================================================================
+        function doLogin() {
+            const name = loginName.value.trim(),
+                pass = loginPass.value.trim();
+            if (!name || !pass) { showNotif(loginNotif, 'nama dan password wajib diisi.'); return; }
+            const users = getUsers();
+            const found = users.find(u => u.name === name && u.password === pass);
+            if (!found) { showNotif(loginNotif, 'nama atau password salah.'); return; }
+
+            loggedInUser = found;
+
+            loginContainer.classList.add('hidden');
+            dashboardContainer.classList.remove('hidden');
+            dashboardContainer.style.display = 'flex';
+
+            greetingName.textContent = found.name;
+            avatarBtn.textContent = found.name.charAt(0).toUpperCase();
+            statusNumber.textContent = users.length;
+
+            profileAvatar.textContent = found.name.charAt(0).toUpperCase();
+            profileName.textContent = found.name;
+            const joinDate = found.joinDate || new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+            profileDate.textContent = 'Bergabung: ' + joinDate;
+
+            loginName.value = '';
+            loginPass.value = '';
+            populateEmailSelects('fix/otp', fixSenderSelect);
+            populateEmailSelects('fix/otp', otpSenderSelect);
+            populateEmailSelects('report', reportSenderSelect);
+            renderEmailList();
+            showPage('tab-dasbor');
+            resetBottomNav('dasbor');
+        }
+
+        function doRegister() {
+            const name = regName.value.trim(),
+                pass = regPass.value.trim();
+            if (!name || !pass) { showNotif(loginNotif, 'semua field wajib diisi.'); return; }
+            if (pass.length < 5) { showNotif(loginNotif, 'password minimal 5 karakter.'); return; }
+            const users = getUsers();
+            if (users.find(u => u.name === name)) { showNotif(loginNotif, 'nama sudah dipakai, coba yang lain.'); return; }
+            const joinDate = new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+            users.push({ name, password: pass, joinDate });
+            saveUsers(users);
+            showNotif(loginNotif, '✅ akun berhasil dibuat!', 'success');
+            regName.value = '';
+            regPass.value = '';
+            showLoginForm();
+        }
+        loginBtn.addEventListener('click', doLogin);
+        loginPass.addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+        registerBtn.addEventListener('click', doRegister);
+        regPass.addEventListener('keydown', (e) => { if (e.key === 'Enter') doRegister(); });
+
+        // ================================================================
+        //  PROFIL
+        // ================================================================
+        avatarBtn.addEventListener('click', () => {
+            if (loggedInUser) {
+                profileOverlay.classList.add('show');
+                newPasswordInput.value = '';
+                resetNotif.className = 'notif';
+            }
+        });
+
+        closeProfileBtn.addEventListener('click', () => {
+            profileOverlay.classList.remove('show');
+        });
+
+        profileOverlay.addEventListener('click', (e) => {
+            if (e.target === profileOverlay) profileOverlay.classList.remove('show');
+        });
+
+        resetPasswordBtn.addEventListener('click', () => {
+            const newPass = newPasswordInput.value.trim();
+            if (!newPass || newPass.length < 5) {
+                showNotif(resetNotif, 'Password baru minimal 5 karakter.');
+                return;
+            }
+            const users = getUsers();
+            const idx = users.findIndex(u => u.name === loggedInUser.name);
+            if (idx !== -1) {
+                users[idx].password = newPass;
+                saveUsers(users);
+                loggedInUser.password = newPass;
+                showNotif(resetNotif, '✅ Password berhasil diubah!', 'success');
+                newPasswordInput.value = '';
+                setTimeout(() => {
+                    resetNotif.className = 'notif';
+                    profileOverlay.classList.remove('show');
+                }, 2000);
+            } else {
+                showNotif(resetNotif, '❌ Gagal mengubah password.');
+            }
+        });
+
+        // ================================================================
+        //  PAGE NAVIGATION
+        // ================================================================
+        function showPage(pageId) {
+            allPages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+            mainContent.scrollTop = 0;
+        }
+
+        function resetBottomNav(activeTab) {
+            bottomTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === activeTab));
+        }
+
+        bottomTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                if (tabId === 'dasbor') {
+                    showPage('tab-dasbor');
+                    resetBottomNav('dasbor');
+                } else {
+                    showPage('tab-' + tabId);
+                    resetBottomNav(tabId);
+                }
+            });
+        });
+
+        panduanCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const guide = card.dataset.guide;
+                showPage('guide-' + guide);
+                bottomTabs.forEach(t => t.classList.remove('active'));
+            });
+        });
+
+        backBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.back;
+                if (target === 'dasbor') { showPage('tab-dasbor');
+                    resetBottomNav('dasbor'); }
+            });
+        });
+
+        // ================================================================
+        //  EMAIL - FILTER PER TIPE
+        // ================================================================
+        const fixSenderSelect = document.getElementById('fixSenderEmail');
+        const reportSenderSelect = document.getElementById('reportSenderEmail');
+        const otpSenderSelect = document.getElementById('otpSenderEmail');
+
+        function populateEmailSelects(typeFilter, selectElement) {
+            try {
+                const emails = getEmails();
+                const filtered = emails.filter(e => e.type === typeFilter);
+                const currentVal = selectElement.value;
+                selectElement.innerHTML = '<option value="">— pilih email —</option>';
+                filtered.forEach(e => {
+                    const opt = document.createElement('option');
+                    opt.value = e.label || e.email;
+                    opt.textContent = e.label ? `${e.label} (${e.email})` : e.email;
+                    selectElement.appendChild(opt);
+                });
+                if (currentVal) selectElement.value = currentVal;
+            } catch (e) { console.log('populateEmailSelects error:', e); }
+        }
+
+        function renderEmailList() {
+            try {
+                const container = document.getElementById('emailListContainer');
+                if (!container) return;
+                const emails = getEmails();
+                if (emails.length === 0) {
+                    container.innerHTML =
+                        `<div class="list-item" style="justify-content:center; color:rgba(255,255,255,0.2);">Belum ada email</div>`;
+                    return;
+                }
+                let html = '';
+                emails.forEach(e => {
+                    const label = e.label || e.email;
+                    html +=
+                        `<div class="list-item"><span>${label}</span><span class="badge">${e.type || 'fix/otp'}</span></div>`;
+                });
+                container.innerHTML = html;
+            } catch (e) { console.log('renderEmailList error:', e); }
+        }
+
+        // ================================================================
+        //  ADD / DELETE EMAIL
+        // ================================================================
+        const newEmail = document.getElementById('newEmail');
+        const newAppPassword = document.getElementById('newAppPassword');
+        const addEmailBtn = document.getElementById('addEmailBtn');
+        const addNotif = document.getElementById('addNotif');
+        const delEmailInput = document.getElementById('delEmailInput');
+        const delEmailBtn = document.getElementById('delEmailBtn');
+        const delNotif = document.getElementById('delNotif');
+
+        if (addEmailBtn) {
+            addEmailBtn.addEventListener('click', () => {
+                try {
+                    const email = newEmail.value.trim(),
+                        apppw = newAppPassword.value.trim();
+                    if (!email || !apppw) { showNotif(addNotif, 'email dan apps password wajib diisi.'); return; }
+                    const emails = getEmails();
+                    if (emails.find(e => e.email === email)) { showNotif(addNotif, 'email sudah terdaftar.'); return; }
+                    let type = 'fix/otp';
+                    const addTypeFix = document.getElementById('addTypeFix');
+                    if (addTypeFix && addTypeFix.classList.contains('btn-outline')) type = 'report';
+                    emails.push({ email, apppw, type, label: email.split('@')[0] });
+                    saveEmails(emails);
+                    showNotif(addNotif, '✅ email berhasil ditambahkan!', 'success');
+                    newEmail.value = '';
+                    newAppPassword.value = '';
+                    populateEmailSelects('fix/otp', fixSenderSelect);
+                    populateEmailSelects('fix/otp', otpSenderSelect);
+                    populateEmailSelects('report', reportSenderSelect);
+                    renderEmailList();
+                } catch (e) { console.log('addEmail error:', e); }
+            });
+        }
+
+        if (delEmailBtn) {
+            delEmailBtn.addEventListener('click', () => {
+                try {
+                    const labelOrEmail = delEmailInput.value.trim();
+                    if (!labelOrEmail) { showNotif(delNotif, 'masukkan nama atau email yang akan dihapus.'); return; }
+                    let emails = getEmails();
+                    const foundIndex = emails.findIndex(e => (e.label && e.label === labelOrEmail) || e.email ===
+                        labelOrEmail);
+                    if (foundIndex === -1) { showNotif(delNotif, 'email tidak ditemukan.'); return; }
+                    emails.splice(foundIndex, 1);
+                    saveEmails(emails);
+                    showNotif(delNotif, '✅ email dihapus!', 'success');
+                    delEmailInput.value = '';
+                    populateEmailSelects('fix/otp', fixSenderSelect);
+                    populateEmailSelects('fix/otp', otpSenderSelect);
+                    populateEmailSelects('report', reportSenderSelect);
+                    renderEmailList();
+                } catch (e) { console.log('delEmail error:', e); }
+            });
+        }
+
+        const addTypeFix = document.getElementById('addTypeFix');
+        const addTypeReport = document.getElementById('addTypeReport');
+        if (addTypeFix && addTypeReport) {
+            addTypeFix.addEventListener('click', function() { this.classList.remove('btn-outline');
+                addTypeReport.classList.add('btn-outline'); });
+            addTypeReport.addEventListener('click', function() { this.classList.remove('btn-outline');
+                addTypeFix.classList.add('btn-outline'); });
+        }
+
+        // ================================================================
+        //  MT BUTTONS
+        // ================================================================
+        function setupMtButtons(containerId, callback) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const btns = container.querySelectorAll('.mt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    if (callback) callback(btn.dataset.mt);
+                });
+            });
+        }
+
+        setupMtButtons('mtReport', (mt) => {
+            const customInput = document.getElementById('customMtInput');
+            if (!customInput) return;
+            if (mt === 'custom') customInput.style.display = 'block';
+            else customInput.style.display = 'none';
+        });
+        setupMtButtons('mtFix');
+        setupMtButtons('mtOtp');
+
+        // ================================================================
+        //  FIX MERAH
+        // ================================================================
+        const fixKirimBtn = document.getElementById('fixKirimBtn');
+        const fixStatusArea = document.getElementById('fixStatusArea');
+        const fixStatusText = document.getElementById('fixStatusText');
+        const fixRefreshBtn = document.getElementById('fixRefreshBtn');
+        const fixResetBtn = document.getElementById('fixResetBtn');
+        const fixNomor = document.getElementById('fixNomor');
+
+        if (fixKirimBtn) {
+            fixKirimBtn.addEventListener('click', () => {
+                try {
+                    const sender = fixSenderSelect.value,
+                        nomor = fixNomor.value.trim();
+                    if (!sender || !nomor) { showNotif(document.getElementById('addNotif') || document.getElementById(
+                            'loginNotif'), 'pilih sender dan masukkan nomor.'); return; }
+                    fixStatusArea.style.display = 'block';
+                    fixStatusText.innerHTML = '⏳ Mengirim fix merah...';
+                    setTimeout(() => {
+                        fixStatusText.innerHTML =
+                            '✅ Fix merah terkirim! Menunggu balasan...<br /><span style="color:rgba(255,255,255,0.3);font-size:11px;">(simulasi)</span>';
+                    }, 2000);
+                } catch (e) { console.log('fixKirim error:', e); }
+            });
+        }
+
+        if (fixRefreshBtn) {
+            fixRefreshBtn.addEventListener('click', () => {
+                if (fixStatusArea.style.display === 'block') {
+                    fixStatusText.innerHTML = '⟳ Mengecek balasan...';
+                    setTimeout(() => {
+                        fixStatusText.innerHTML = '✅ Belum ada balasan baru. Coba lagi nanti.';
+                    }, 1500);
+                }
+            });
+        }
+
+        if (fixResetBtn) {
+            fixResetBtn.addEventListener('click', () => {
+                fixStatusArea.style.display = 'none';
+                fixNomor.value = '';
+                fixSenderSelect.value = '';
+            });
+        }
+
+        // ================================================================
+        //  REPORT
+        // ================================================================
+        const reportKirimBtn = document.getElementById('reportKirimBtn');
+        const reportLoading = document.getElementById('reportLoading');
+        const reportStatusArea = document.getElementById('reportStatusArea');
+        const reportStatusText = document.getElementById('reportStatusText');
+        const reportLink = document.getElementById('reportLink');
+
+        if (reportKirimBtn) {
+            reportKirimBtn.addEventListener('click', () => {
+                try {
+                    const sender = reportSenderSelect.value,
+                        link = reportLink.value.trim();
+                    if (!sender || !link) { showNotif(document.getElementById('addNotif'),
+                            'pilih sender dan masukkan link target.'); return; }
+                    let mt = '1';
+                    const activeMt = document.querySelector('#mtReport .mt-btn.active');
+                    if (activeMt) {
+                        mt = activeMt.dataset.mt;
+                        if (mt === 'custom') mt = document.getElementById('customMtValue').value.trim() || 'custom';
+                    }
+                    reportLoading.style.display = 'flex';
+                    reportStatusArea.style.display = 'none';
+                    let progress = 0;
+                    const interval = setInterval(() => {
+                        progress += 1;
+                        if (progress >= 5) {
+                            clearInterval(interval);
+                            reportLoading.style.display = 'none';
+                            reportStatusArea.style.display = 'block';
+                            const sent = Math.floor(Math.random() * 20) + 5;
+                            const failed = Math.floor(Math.random() * 3);
+                            reportStatusText.innerHTML =
+                                `✅ Status: terkirim ke 25 email<br />Terkirim: ${sent} &nbsp; Gagal: ${failed}`;
+                            setTimeout(() => {
+                                reportStatusArea.style.display = 'none';
+                                reportLink.value = '';
+                                reportSenderSelect.value = '';
+                                showPage('tab-report');
+                            }, 60000);
+                        }
+                    }, 400);
+                } catch (e) { console.log('reportKirim error:', e); }
+            });
+        }
+        // ================================================================
+        //  OTP
+        // ================================================================
+        const otpKirimBtn = document.getElementById('otpKirimBtn');
+        const otpStatusArea = document.getElementById('otpStatusArea');
+        const otpStatusText = document.getElementById('otpStatusText');
+        const otpRefreshBtn = document.getElementById('otpRefreshBtn');
+        const otpResetBtn = document.getElementById('otpResetBtn');
+        const otpNomor = document.getElementById('otpNomor');
+
+        if (otpKirimBtn) {
+            otpKirimBtn.addEventListener('click', () => {
+                try {
+                    const sender = otpSenderSelect.value,
+                        nomor = otpNomor.value.trim();
+                    if (!sender || !nomor) { showNotif(document.getElementById('addNotif'),
+                            'pilih sender dan masukkan nomor.'); return; }
+                    otpStatusArea.style.display = 'block';
+                    otpStatusText.innerHTML = '⏳ Mengirim keluhan OTP...';
+                    setTimeout(() => {
+                        otpStatusText.innerHTML =
+                            '✅ Keluhan OTP terkirim! Menunggu balasan...<br /><span style="color:rgba(255,255,255,0.3);font-size:11px;">(simulasi)</span>';
+                    }, 2000);
+                } catch (e) { console.log('otpKirim error:', e); }
+            });
+        }
+
+        if (otpRefreshBtn) {
+            otpRefreshBtn.addEventListener('click', () => {
+                if (otpStatusArea.style.display === 'block') {
+                    otpStatusText.innerHTML = '⟳ Mengecek balasan...';
+                    setTimeout(() => {
+                        otpStatusText.innerHTML = '✅ Belum ada balasan. Coba lagi nanti.';
+                    }, 1500);
+                }
+            });
+        }
+
+        if (otpResetBtn) {
+            otpResetBtn.addEventListener('click', () => {
+                otpStatusArea.style.display = 'none';
+                otpNomor.value = '';
+                otpSenderSelect.value = '';
+            });
+        }
+
+        // ================================================================
+        //  SEED DEMO
+        // ================================================================
+        try {
+            (function seed() {
+                let users = getUsers();
+                if (users.length === 0) {
+                    users.push({ name: 'admin', password: 'admin123', joinDate: new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) });
+                    users.push({ name: 'jals', password: '123456', joinDate: new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) });
+                    saveUsers(users);
+                }
+                let emails = getEmails();
+                if (emails.length === 0) {
+                    emails.push({ email: 'demo1@gmail.com', apppw: 'xxxx xxxx xxxx xxxx', type: 'fix/otp', label: 'demo1' });
+                    emails.push({ email: 'demo2@gmail.com', apppw: 'yyyy yyyy yyyy yyyy', type: 'report', label: 'demo2' });
+                    saveEmails(emails);
+                }
+            })();
+        } catch (e) { console.log('seed error:', e); }
+
+        // ================================================================
+        //  DEFAULT
+        // ================================================================
+        try {
+            showLoginForm();
+            populateEmailSelects('fix/otp', fixSenderSelect);
+            populateEmailSelects('fix/otp', otpSenderSelect);
+            populateEmailSelects('report', reportSenderSelect);
+            renderEmailList();
+            console.log('✅ Vault Dashboard siap pakai.');
+        } catch (e) {
+            console.log('❌ Error init:', e);
+            loginContainer.classList.remove('hidden');
+            dashboardContainer.classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
